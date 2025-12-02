@@ -1,0 +1,16 @@
+<div class="min-h-screen bg-neutral-light">
+  <nav class="bg-primary p-4 shadow-md" *ngIf="authService.currentUser()">
+    <div class="container mx-auto flex justify-between items-center">
+      <a routerLink="/" class="text-white text-2xl font-bold">Choco Generator</a>
+      <div class="space-x-4 flex items-center">
+        <a routerLink="/projects" class="text-white hover:text-primary-light transition">Projetos</a>
+        <a routerLink="/implementations" class="text-white hover:text-primary-light transition">Implementações</a>
+        <button (click)="authService.logout()"
+          class="text-white hover:text-red-200 transition font-medium">Sair</button>
+      </div>
+    </div>
+  </nav>
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,137 @@
+<div class="container mx-auto p-6 max-w-3xl">
+    <h1 class="text-3xl font-bold text-primary-dark mb-6">{{ isEditMode ? 'Editar Projeto' : 'Novo Projeto' }}</h1>
+
+    <form [formGroup]="projectForm" (ngSubmit)="onSubmit()" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+
+        <div class="mb-4">
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="name">
+                Nome do Projeto
+            </label>
+            <input
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-primary"
+                id="name" type="text" formControlName="name" placeholder="Ex: Meu Sistema Incrível">
+        </div>
+
+        <div class="mb-4">
+            <label class="flex items-center cursor-pointer">
+                <input type="checkbox" formControlName="isSeparated" class="form-checkbox h-5 w-5 text-primary">
+                <span class="ml-2 text-gray-700">Backend e Frontend Separados?</span>
+            </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="backendRepo">
+                    Repositório Backend
+                </label>
+                <input
+                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    id="backendRepo" type="text" formControlName="backendRepo" placeholder="https://github.com/...">
+            </div>
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="frontendRepo">
+                    Repositório Frontend
+                </label>
+                <input
+                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    id="frontendRepo" type="text" formControlName="frontendRepo" placeholder="https://github.com/...">
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="gitToken">
+                Token do Git (Acesso)
+            </label>
+            <input
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                id="gitToken" type="password" formControlName="gitToken" placeholder="ghp_...">
+        </div>
+
+        <div class="border-t border-gray-200 pt-4 mt-4 mb-4">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Integração Azure DevOps</h2>
+
+            <div class="mb-4">
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="azureDevOpsUrl">
+                    URL da Organização
+                </label>
+                <input
+                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    id="azureDevOpsUrl" type="text" formControlName="azureDevOpsUrl"
+                    placeholder="https://dev.azure.com/sua-organizacao">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="azureDevOpsProject">
+                        Nome do Projeto
+                    </label>
+                    <input
+                        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                        id="azureDevOpsProject" type="text" formControlName="azureDevOpsProject"
+                        placeholder="Nome do Projeto no Azure">
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="azureDevOpsToken">
+                        Personal Access Token (PAT)
+                    </label>
+                    <input
+                        class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                        id="azureDevOpsToken" type="password" formControlName="azureDevOpsToken"
+                        placeholder="Token de Acesso">
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="backendLanguage">
+                    Linguagem Backend
+                </label>
+                <input
+                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    id="backendLanguage" type="text" formControlName="backendLanguage" placeholder="C#, Java, Node...">
+            </div>
+            <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="frontendLanguage">
+                    Linguagem Frontend
+                </label>
+                <input
+                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    id="frontendLanguage" type="text" formControlName="frontendLanguage"
+                    placeholder="Angular, React, Vue...">
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="backendContext">
+                Contexto do Backend
+            </label>
+            <textarea
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                id="backendContext" formControlName="backendContext" rows="4"
+                placeholder="Descreva camadas, regras, patterns..."></textarea>
+        </div>
+
+        <div class="mb-6">
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="frontendContext">
+                Contexto do Frontend
+            </label>
+            <textarea
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                id="frontendContext" formControlName="frontendContext" rows="4"
+                placeholder="Descreva design system, componentes..."></textarea>
+        </div>
+
+        <div class="flex items-center justify-between">
+            <button
+                class="bg-primary hover:bg-primary-dark text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-300"
+                type="submit" [disabled]="!projectForm.valid">
+                {{ isEditMode ? 'Salvar Alterações' : 'Criar Projeto' }}
+            </button>
+            <a routerLink="/projects"
+                class="inline-block align-baseline font-bold text-sm text-primary hover:text-primary-dark">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,77 @@
+<div class="container mx-auto p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-gray-800">Minhas Implementações</h1>
+        <button (click)="openCreateModal()"
+            class="bg-primary hover:bg-primary-dark text-white font-bold py-2 px-4 rounded transition duration-300 flex items-center">
+            <span class="mr-2">+</span> Nova Implementação
+        </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div *ngFor="let imp of implementations"
+            class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition duration-300 border-l-4 border-primary">
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="text-xl font-semibold text-gray-800 truncate" [title]="imp.title">{{ imp.title }}</h3>
+                <span class="text-xs font-bold px-2 py-1 rounded bg-blue-100 text-blue-800">
+                    {{ getStageName(imp.currentStage) }}
+                </span>
+            </div>
+            <p class="text-sm text-gray-600 mb-4">Projeto: <span class="font-medium">{{ getProjectName(imp.projectId)
+                    }}</span></p>
+            <p class="text-gray-700 text-sm mb-4 line-clamp-2">{{ imp.description || 'Sem descrição' }}</p>
+
+            <div class="flex justify-end">
+                <a [routerLink]="['/implementations', imp.id]"
+                    class="text-primary hover:text-primary-dark font-medium text-sm">Ver Detalhes →</a>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="implementations.length === 0" class="text-center py-12 text-gray-500">
+        <p class="text-lg">Nenhuma implementação encontrada.</p>
+        <p class="text-sm">Comece criando uma nova implementação para gerenciar suas tarefas.</p>
+    </div>
+</div>
+
+<!-- Modal de Criação -->
+<div *ngIf="showCreateModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-6">
+        <h2 class="text-2xl font-bold mb-4 text-gray-800">Nova Implementação</h2>
+
+        <form [formGroup]="createForm" (ngSubmit)="createImplementation()">
+            <div class="mb-4">
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="projectId">Projeto</label>
+                <select id="projectId" formControlName="projectId"
+                    class="shadow border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                    <option value="">Selecione um projeto</option>
+                    <option *ngFor="let project of projects" [value]="project.id">{{ project.name }}</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="title">Título</label>
+                <input type="text" id="title" formControlName="title"
+                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    placeholder="Ex: Criar tela de login">
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="description">Descrição</label>
+                <textarea id="description" formControlName="description" rows="3"
+                    class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    placeholder="Breve descrição..."></textarea>
+            </div>
+
+            <div class="flex justify-end space-x-3">
+                <button type="button" (click)="closeCreateModal()"
+                    class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                    Cancelar
+                </button>
+                <button type="submit" [disabled]="!createForm.valid"
+                    class="bg-primary hover:bg-primary-dark text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline disabled:opacity-50">
+                    Criar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

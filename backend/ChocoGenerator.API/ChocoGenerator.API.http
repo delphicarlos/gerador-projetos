@@ -1,0 +1,6 @@
+@ChocoGenerator.API_HostAddress = http://localhost:5079
+
+GET {{ChocoGenerator.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
