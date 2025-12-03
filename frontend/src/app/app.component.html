@@ -1,16 +1,96 @@
-<div class="min-h-screen bg-neutral-light">
-  <nav class="bg-primary p-4 shadow-md" *ngIf="authService.currentUser()">
-    <div class="container mx-auto flex justify-between items-center">
-      <a routerLink="/" class="text-white text-2xl font-bold">Choco Generator</a>
-      <div class="space-x-4 flex items-center">
-        <a routerLink="/projects" class="text-white hover:text-primary-light transition">Projetos</a>
-        <a routerLink="/implementations" class="text-white hover:text-primary-light transition">Implementações</a>
-        <button (click)="authService.logout()"
-          class="text-white hover:text-red-200 transition font-medium">Sair</button>
-      </div>
+<div class="min-h-screen bg-gray-50 font-sans text-gray-600">
+
+  <!-- Sidebar -->
+  <aside *ngIf="authService.currentUser()"
+    class="fixed inset-y-0 left-0 flex flex-col w-64 p-0 my-4 antialiased transition-transform duration-200 bg-white border-0 shadow-soft-xl rounded-2xl lg:ml-4 z-50"
+    [ngClass]="{'translate-x-0': showSidebar, '-translate-x-full': !showSidebar, 'lg:translate-x-0': true}">
+    <div class="h-19 flex-none">
+      <a class="block px-8 py-6 m-0 text-sm whitespace-nowrap text-gray-700" routerLink="/">
+        <span class="ml-1 font-semibold transition-all duration-200 text-lg">Choco Generator</span>
+      </a>
     </div>
-  </nav>
-  <main>
-    <router-outlet></router-outlet>
+    <hr class="h-px mt-0 bg-transparent bg-gradient-to-r from-transparent via-black/40 to-transparent flex-none" />
+    <div class="overflow-y-auto flex-1">
+      <ul class="flex flex-col pl-0 mb-0">
+
+        <li class="mt-0.5 w-full">
+          <a routerLink="/projects" routerLinkActive="bg-white shadow-soft-md rounded-lg"
+            class="py-2.7 text-sm ease-nav-brand my-0 mx-4 flex items-center whitespace-nowrap px-4 transition-colors hover:bg-gray-100 rounded-lg">
+            <div
+              class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tl from-primary to-primary-hover bg-center stroke-0 text-center xl:p-2.5 shadow-soft-md">
+              <span class="text-white font-bold">P</span>
+            </div>
+            <span class="ml-1 duration-300 opacity-100 pointer-events-none ease-soft">Projetos</span>
+          </a>
+        </li>
+
+        <li class="mt-0.5 w-full">
+          <a routerLink="/implementations" routerLinkActive="bg-white shadow-soft-md rounded-lg"
+            class="py-2.7 text-sm ease-nav-brand my-0 mx-4 flex items-center whitespace-nowrap px-4 transition-colors hover:bg-gray-100 rounded-lg">
+            <div
+              class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tl from-primary to-primary-hover bg-center stroke-0 text-center xl:p-2.5 shadow-soft-md">
+              <span class="text-white font-bold">I</span>
+            </div>
+            <span class="ml-1 duration-300 opacity-100 pointer-events-none ease-soft">Implementações</span>
+          </a>
+        </li>
+
+        <li class="w-full mt-4">
+          <h6 class="pl-6 ml-2 text-xs font-bold leading-tight uppercase opacity-60">Conta</h6>
+        </li>
+
+        <li class="mt-0.5 w-full">
+          <button (click)="authService.logout()"
+            class="py-2.7 text-sm ease-nav-brand my-0 mx-4 flex items-center whitespace-nowrap px-4 transition-colors hover:bg-red-50 rounded-lg w-full text-left">
+            <div
+              class="mr-2 flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tl from-red-500 to-red-700 bg-center stroke-0 text-center xl:p-2.5 shadow-soft-md">
+              <span class="text-white font-bold">S</span>
+            </div>
+            <span class="ml-1 duration-300 opacity-100 pointer-events-none ease-soft">Sair</span>
+          </button>
+        </li>
+
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile -->
+  <div *ngIf="showSidebar && authService.currentUser()" (click)="toggleSidebar()"
+    class="fixed inset-0 bg-black/50 z-40 lg:hidden transition-opacity"></div>
+
+  <!-- Main Content -->
+  <main class="ease-soft-in-out lg:ml-68 relative h-full max-h-screen rounded-xl transition-all duration-200"
+    [ngClass]="{'lg:ml-0': !authService.currentUser()}">
+
+    <!-- Navbar -->
+    <nav *ngIf="authService.currentUser()"
+      class="relative flex flex-wrap items-center justify-between px-0 py-2 mx-6 transition-all shadow-none duration-250 ease-soft-in rounded-2xl lg:flex-nowrap lg:justify-start mt-4">
+      <div class="flex items-center justify-between w-full px-4 py-1 mx-auto flex-wrap-inherit">
+        <nav class="flex items-center">
+          <!-- Toggle Button -->
+          <button (click)="toggleSidebar()" class="lg:hidden mr-4 text-gray-500 hover:text-gray-700 focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+
+          <div class="flex flex-col">
+            <ol class="flex flex-wrap pt-1 mr-12 bg-transparent rounded-lg sm:mr-16">
+              <li class="text-sm leading-normal">
+                <a class="opacity-50 text-gray-700" href="javascript:;">Pages</a>
+              </li>
+              <li
+                class="text-sm leading-normal pl-2 before:float-left before:pr-2 before:text-gray-600 before:content-['/'] text-gray-700 font-bold"
+                aria-current="page">Dashboard</li>
+            </ol>
+            <h6 class="mb-0 font-bold capitalize">Dashboard</h6>
+          </div>
+        </nav>
+      </div>
+    </nav>
+
+    <div class="w-full px-6 py-6 mx-auto">
+      <router-outlet></router-outlet>
+    </div>
   </main>
 </div>

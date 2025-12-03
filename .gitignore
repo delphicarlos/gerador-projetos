@@ -2,3 +2,4 @@ debug/
 bin/
 obj/
 node_modules/
+mongo-data/

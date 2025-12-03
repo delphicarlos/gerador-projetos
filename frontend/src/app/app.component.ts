@@ -13,4 +13,9 @@ import { AuthService } from './services/auth.service';
 export class AppComponent {
   title = 'frontend';
   authService = inject(AuthService);
+  showSidebar = false;
+
+  toggleSidebar() {
+    this.showSidebar = !this.showSidebar;
+  }
 }
